@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.log
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+.pnpm-store/
+*.tsbuildinfo
+
+# Data, models & generated runtime outputs
+/data/
+/outputs/
+/models/
+
+# Env & OS
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
