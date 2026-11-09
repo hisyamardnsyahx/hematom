@@ -1,0 +1,186 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Mode Terang Klinis RSUD */
+  --bg-canvas: #f1f5f9;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-elevated: #e9eff6;
+  --bg-hover: #e2e8f0;
+  --bg-control-active: #ffffff;
+  --bg-safety: #fef2f2;
+  --border-hairline: #d8e0ea;
+  --border-subtle: #e5eaf1;
+  --border-strong: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --slider-track: #cbd5e1;
+  --slider-thumb: #0f172a;
+  --slider-thumb-border: #ffffff;
+  --scrollbar-track: #f1f5f9;
+  --scrollbar-thumb: #cbd5e1;
+  --scrollbar-thumb-hover: #94a3b8;
+  --accent-clinical: #0284c7;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+:root.dark {
+  color-scheme: dark;
+
+  /* Workstation radiologi RSUD (DICOM GSDF neutral dark) */
+  --bg-canvas: #0b0d10;
+  --bg-surface: #12151b;
+  --bg-subtle: #0e1116;
+  --bg-elevated: #191e26;
+  --bg-hover: #27272a;
+  --bg-control-active: #27272a;
+  --bg-safety: #171213;
+  --border-hairline: #262d38;
+  --border-subtle: #1f252e;
+  --border-strong: #374151;
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --slider-track: #262d38;
+  --slider-thumb: #e4e4e7;
+  --slider-thumb-border: #0b0d10;
+  --scrollbar-track: #0b0d10;
+  --scrollbar-thumb: #2a313d;
+  --scrollbar-thumb-hover: #3f4857;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Interaksi tombol responsif ala Emil Kowalski (tanpa transition: all) */
+.btn-press {
+  touch-action: manipulation;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    opacity 140ms ease,
+    transform 120ms var(--ease-out);
+}
+.btn-press:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.popover-enter {
+  transform-origin: top right;
+  transition:
+    opacity 150ms var(--ease-out),
+    transform 150ms var(--ease-out);
+}
+@starting-style {
+  .popover-enter {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.modal-enter {
+  transform-origin: center;
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+@starting-style {
+  .modal-enter {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+/* Native select & option mengikuti tema aktif */
+select,
+option {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+/* Range slider PACS tipis & presisi */
+input[type="range"].pacs-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--slider-track);
+  outline: none;
+}
+input[type="range"].pacs-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--slider-thumb);
+  border: 1.5px solid var(--slider-thumb-border);
+  cursor: pointer;
+  transition: transform 120ms var(--ease-out), background-color 120ms ease;
+}
+input[type="range"].pacs-slider::-webkit-slider-thumb:hover {
+  background: #38bdf8;
+  transform: scale(1.12);
+}
+input[type="range"].pacs-slider:focus-visible {
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.45);
+}
+
+/* Slider di atas kanvas DICOM 2D tetap kontras pada latar hitam di kedua mode */
+.dicom-stage input[type="range"].pacs-slider {
+  background: #262d38;
+}
+.dicom-stage input[type="range"].pacs-slider::-webkit-slider-thumb {
+  background: #e4e4e7;
+  border-color: #000000;
+}
+.dicom-stage input[type="range"].pacs-slider::-webkit-slider-thumb:hover {
+  background: #38bdf8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-press,
+  .popover-enter,
+  .modal-enter,
+  input[type="range"].pacs-slider::-webkit-slider-thumb {
+    transition: opacity 120ms ease !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
+/* Scrollbar tipis workstation */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}

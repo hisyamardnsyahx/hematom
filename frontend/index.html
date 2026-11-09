@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="id" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0d10" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("hematom_theme");
+          var isLight = t === "light";
+          var root = document.documentElement;
+          root.classList.toggle("dark", !isLight);
+          root.dataset.theme = isLight ? "light" : "dark";
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", isLight ? "#f1f5f9" : "#0b0d10");
+        } catch (e) {}
+      })();
+    </script>
+    <title>Hematom — Sistem Evaluasi CT Kepala 3D (RSUD)</title>
+  </head>
+  <body class="bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased selection:bg-sky-500/30">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
