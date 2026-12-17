@@ -31,6 +31,10 @@
 4. Generates a verified Indonesian **SBAR clinical referral narrative** whose numeric values are strictly cross-checked against locked calculations.
 5. Exports a ready-to-send **PDF clinical report** plus a **10-second 360° 3D turntable MP4 video**.
 
+## UI Preview
+
+![Hematom CT review workstation before a scan is loaded](docs/screenshots/workstation.png)
+
 ---
 
 ## System Architecture
